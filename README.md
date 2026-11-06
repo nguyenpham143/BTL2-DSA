@@ -18,11 +18,11 @@ Modern vector search engines often suffer from the "curse of dimensionality" dur
 
 ### 3. Coordinated VectorStore Search Engine (`VectorStore`)
 - **Two-Stage Top-$k$ Nearest Neighbor Search (`topKNearest`)**:
-  1. *Stage 1 (Candidate Pre-Filtering)*: Computes the query norm $n_q = \|\vec{q}\|$ and estimates a search radius $D = \text{estimateD\_Linear}(\vec{q}, k)$. Queries the Red-Black Tree with `lowerBound(nq - D)` and `upperBound(nq + D)` to extract a candidate subset of size $m \ll n$.
-  2. *Stage 2 (Exact Distance Evaluation & Ranking)*: Computes exact pairwise metric distances (Cosine, Euclidean, or Manhattan) only on the $m$ candidates and selects the top-$k$ nearest neighbors in $O(\log n + m \cdot d + m \log k)$ time complexity.
+  - **Stage 1 (Candidate Pre-Filtering)**: Computes the query norm $n_q = \|\vec{q}\|$ and estimates a search radius $D$ via `estimateD_Linear(query, k)`. Queries the Red-Black Tree with `lowerBound(nq - D)` and `upperBound(nq + D)` to extract a candidate subset of size $m$ ($m \ll n$).
+  - **Stage 2 (Exact Distance Evaluation & Ranking)**: Computes exact pairwise metric distances (Cosine, Euclidean, or Manhattan) only on the $m$ candidates and selects the top-$k$ nearest neighbors in $O(\log n + m \cdot d + m \log k)$ time complexity.
 - **Multi-Type Range & Spatial Queries**:
-  - `rangeQueryFromRoot`: Distance window $[minDist, maxDist]$ relative to the reference vector in $O(k)$ time.
-  - `rangeQuery`: Radius search under arbitrary metrics in $O(n \times d)$.
+  - `rangeQueryFromRoot`: Distance window `[minDist, maxDist]` relative to the reference vector in $O(k)$ time.
+  - `rangeQuery`: Radius search under arbitrary metrics in $O(n \cdot d)$.
   - `boundingBoxQuery`: High-dimensional bounding box query in $O(n)$.
 - **Dynamic Re-rooting & Tree Reconstruction**:
   - Automatically identifies new root vectors when the mean distance shifts.
